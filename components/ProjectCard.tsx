@@ -42,14 +42,19 @@ export function ProjectCard({
           </p>
         </div>
 
-        {/* Status */}
-        <div className="relative z-10 flex shrink-0 self-start">
+        {/* Status + kind */}
+        <div className="relative z-10 flex shrink-0 flex-wrap items-center justify-end gap-1.5 self-start">
+          {project.kind && (
+            <span className="whitespace-nowrap rounded-full border border-black/15 px-3 py-1 text-xs font-medium text-muted-foreground dark:border-white/15">
+              {project.kind}
+            </span>
+          )}
           <span
             className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium ${project.status === "Live"
-                ? "bg-green-500/10 text-green-500"
-                : project.status === "In Development"
-                  ? "bg-amber-500/10 text-amber-500"
-                  : "bg-gray-500/10 text-gray-400"
+              ? "bg-green-500/10 text-green-500"
+              : project.status === "In Development"
+                ? "bg-amber-500/10 text-amber-500"
+                : "bg-gray-500/10 text-gray-400"
               }`}
           >
             {project.status}
