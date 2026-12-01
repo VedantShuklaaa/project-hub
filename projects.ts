@@ -10,7 +10,8 @@ export type Project = {
   image: string;
   imageAlt: string;
   /** Name of the env var (set in Vercel) holding that project's deployment URL, no trailing slash. */
-  originEnv: string;
+  originEnv?: string; // proxied projects only
+  href?: string;      // external projects, opens the live site directly
 };
 
 export const projects: Project[] = [
@@ -58,6 +59,6 @@ export const projects: Project[] = [
     kind: "Freelance",
     image: "/projects/wildboys.png",
     imageAlt: "Wildboys Tribe homepage with the headline 'We architect culture'",
-    originEnv: "WILDBOYS_ORIGIN",
+    href: "https://wildboystribe.com",
   }
 ];
