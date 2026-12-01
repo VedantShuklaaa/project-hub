@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: projects.flatMap((p) => {
+        if (!p.originEnv) return []; // external projects (href) are not proxied
         const target = process.env[p.originEnv];
         if (!target) return [];
         return [

@@ -30,7 +30,11 @@ export function ProjectCard({
         <div className="flex min-w-0 flex-1 flex-col gap-2 self-start">
           <h2 className="line-clamp-1 font-mono text-lg font-semibold">
             <a
-              href={`/${project.slug}`}
+              href={project.href ?? `/${project.slug}`}
+              {...(project.href && {
+                target: "_blank",
+                rel: "noopener noreferrer",
+              })}
               className="outline-none after:absolute after:inset-0 after:content-['']"
             >
               {project.name}
